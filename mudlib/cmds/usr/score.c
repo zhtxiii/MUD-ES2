@@ -24,7 +24,7 @@ int main(object me, string arg)
 {
 	object ob;
 	mapping my;
-	string line, str, skill_type;
+	string line, skill_type;
 	object weapon;
 	int attack_points, dodge_points, parry_points;
 
@@ -44,10 +44,14 @@ int main(object me, string arg)
 
 	line = sprintf("▼ " BOLD "%s" NOR "%s\n", RANK_D->query_rank(ob), ob->short(1) );
 	line += sprintf(" %s岁%s%s，%s生。\n",
-		chinese_number(ob->query("age")), 
+		chinese_number(ob->query("age")),
 		ob->query("gender"),
 		ob->query("race"),
-		CHINESE_D->chinese_date(((int)ob->query("birthday") - 14*365*24*60) * 60) );
+		// birthday is stored as seconds since the epoch (adm/daemons/logind.c:344: set("birthday", time())):
+		// treating it as minutes and subtracting 14 years produced a timestamp around year 5378, which
+		// localtime() rejects on Windows (CRT supports at most year 3000) -> chinese_date() indexed zero
+		// and `score` died with "*Value being indexed is zero" (adm/daemons/chinesed.c line 121).
+		CHINESE_D->chinese_date((int)ob->query("birthday")) );
 
 	if( wizardp(me) || (int)ob->query("age") >= 18 ) {
 		line += sprintf(
