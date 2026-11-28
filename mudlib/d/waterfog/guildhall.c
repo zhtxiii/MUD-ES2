@@ -25,9 +25,9 @@ TEXT
         ]) );
 
         set("objects", ([
-                CLASS_D("fighter") + "champion":1,
-                CLASS_D("fighter") + "master":1,
-                CLASS_D("fighter") + "executioner":1
+                CLASS_D("fighter") + "/champion":1,
+                CLASS_D("fighter") + "/master":1,
+                CLASS_D("fighter") + "/executioner":1
         ]) );
         set("valid_startroom", 1);
         setup();
