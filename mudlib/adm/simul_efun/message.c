@@ -35,7 +35,9 @@ void tell_object(object ob, string str)
 
 varargs void tell_room(mixed ob, string str, object *exclude)
 {
-	if( ob ) message("tell_room", str, ob, exclude);
+	// FluffOS 2026 rejects an int 0 for the `exclude` argument of message(); a caller that
+	// leaves it out used to break every time (e.g. the automatic logout of a link-dead player).
+	if( ob ) message("tell_room", str, ob, exclude ? exclude : ({}));
 }
 
 void shout(string str)
