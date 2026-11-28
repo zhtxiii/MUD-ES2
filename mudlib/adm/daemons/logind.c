@@ -362,7 +362,7 @@ private init_new_player(object user)
 
 varargs void enter_world(object ob, object user, int silent)
 {
-        object cloth, room;
+        object cloth;
         string startroom;
 
         user->set_temp("link_ob", ob);

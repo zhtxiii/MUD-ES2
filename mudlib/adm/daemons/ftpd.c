@@ -1790,8 +1790,8 @@ void in_close_callback( int fd ) {
  */
 string get_path( int fd, string str )
 {
-	string *dirlist, *dirlist1, temp;
-	int i, j, s;
+	string *dirlist, *dirlist1;
+	int i, s;
 
 	if ( !str || str == "" ) return socket_info[ fd ][ CWD ];
 

@@ -115,7 +115,10 @@ void log_error(string file, string message)
 	if (name) home = user_path(name);
 	else home = LOG_DIR;
 
-	if(this_player(1)) efun::write("编译时段错误：" + message+"\n");
+	// 2026-11-28: 编译警告（"warning:"）不再发给触发懒加载的玩家，只写日志文件；
+	// 真正的编译错误仍然显示——否则加载失败的文件没有任何解释。
+	if(this_player(1) && strsrch(message, "warning:") == -1)
+		efun::write("编译时段错误：" + message+"\n");
 	
 	efun::write_file(home + "log", message);
 }
